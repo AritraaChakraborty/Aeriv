@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  Home, Waves, Plus, Bell, User, Monitor, Cloud, Droplets,
+  Home, Waves, Plus, Bell, User, Cloud, Droplets,
   Wind, AlertTriangle, CheckCircle2, Radio, CreditCard, LogOut,
   Power, ShieldCheck, ChevronRight, Settings, Globe
 } from 'lucide-react';
@@ -15,7 +15,6 @@ export default function MobileAppView({
   onSelectPond,
   onOpenScan,
   onTogglePump,
-  onSwitchToDesktop,
   onLogout,
 }) {
   const [activeTab, setActiveTab] = useState('home');
@@ -71,14 +70,6 @@ export default function MobileAppView({
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <button
-                    onClick={onSwitchToDesktop}
-                    className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/40 backdrop-blur-sm border border-white/20 hover:bg-black/60 text-[11px] font-semibold text-emerald-100 transition"
-                    title="Switch to Desktop View"
-                  >
-                    <Monitor className="w-3.5 h-3.5 text-[#7ED321]" />
-                    {t.desktop}
-                  </button>
                   <button
                     onClick={() => setActiveTab('alerts')}
                     className="relative w-9 h-9 rounded-full bg-black/40 backdrop-blur-sm border border-white/20 flex items-center justify-center"

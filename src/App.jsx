@@ -3,16 +3,12 @@ import { INITIAL_PONDS } from './data/mockPonds';
 import { fetchKalyaniWeather } from './utils/weatherAndVision';
 import LoginView from './components/LoginView';
 import MobileAppView from './components/MobileAppView';
-import DesktopView from './components/DesktopView';
 import PondDetailModal from './components/PondDetailModal';
 import ScanAndSimModal from './components/ScanAndSimModal';
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [language, setLanguage] = useState('en');
-  const [viewMode, setViewMode] = useState(() =>
-    typeof window !== 'undefined' && window.innerWidth < 768 ? 'mobile' : 'desktop'
-  );
   const [ponds, setPonds] = useState(INITIAL_PONDS);
   const [weather, setWeather] = useState({
     temp: 29,
@@ -110,29 +106,16 @@ export default function App() {
 
   return (
     <>
-      {viewMode === 'mobile' ? (
-        <MobileAppView
-          ponds={ponds}
-          weather={weather}
-          language={language}
-          onChangeLanguage={setLanguage}
-          onSelectPond={setSelectedPondId}
-          onOpenScan={() => setShowScanModal(true)}
-          onTogglePump={handleTogglePump}
-          onSwitchToDesktop={() => setViewMode('desktop')}
-          onLogout={() => setIsAuthenticated(false)}
-        />
-      ) : (
-        <DesktopView
-          ponds={ponds}
-          weather={weather}
-          onSelectPond={setSelectedPondId}
-          onOpenScan={() => setShowScanModal(true)}
-          onTogglePump={handleTogglePump}
-          onSwitchToApp={() => setViewMode('mobile')}
-          onLogout={() => setIsAuthenticated(false)}
-        />
-      )}
+      <MobileAppView
+        ponds={ponds}
+        weather={weather}
+        language={language}
+        onChangeLanguage={setLanguage}
+        onSelectPond={setSelectedPondId}
+        onOpenScan={() => setShowScanModal(true)}
+        onTogglePump={handleTogglePump}
+        onLogout={() => setIsAuthenticated(false)}
+      />
 
       {selectedPond && (
         <PondDetailModal
