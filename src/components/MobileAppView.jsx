@@ -93,23 +93,23 @@ export default function MobileAppView({
                 </div>
               </header>
 
-              {/* More Transparent Weather Card */}
-              <div className="relative z-10 rounded-[22px] bg-[#0B2017]/35 backdrop-blur-sm border border-[#7ED321]/30 p-4 flex items-center justify-between">
+              {/* Low-Opacity Weather Card */}
+              <div className="relative z-10 rounded-[22px] bg-[#0B2017]/15 backdrop-blur-[2px] border border-[#7ED321]/30 p-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-2xl bg-[#7ED321]/20 flex items-center justify-center">
                     <Cloud className="w-7 h-7 text-[#7ED321]" />
                   </div>
                   <div>
                     <div className="flex items-baseline gap-1.5">
-                      <span className="text-2xl font-extrabold tabular-nums">{weather.temp}°C</span>
-                      <span className="text-xs text-emerald-100/90">{weather.condition}</span>
+                      <span className="text-2xl font-extrabold tabular-nums drop-shadow">{weather.temp}°C</span>
+                      <span className="text-xs text-emerald-100/95 drop-shadow">{weather.condition}</span>
                     </div>
-                    <p className="text-[11px] text-emerald-100/80">
+                    <p className="text-[11px] text-emerald-100/85 drop-shadow">
                       Kalyani, Nadia • {weather.live ? t.liveApi : t.cached}
                     </p>
                   </div>
                 </div>
-                <div className="text-[11px] text-emerald-100/95 space-y-1 text-right tabular-nums">
+                <div className="text-[11px] text-emerald-100/95 space-y-1 text-right tabular-nums drop-shadow">
                   <div className="flex items-center justify-end gap-1">
                     <Droplets className="w-3 h-3 text-sky-400" /> {weather.humidity}% {t.hum}
                   </div>
