@@ -9,7 +9,7 @@ import ScanAndSimModal from './components/ScanAndSimModal';
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  // Auto-detect mobile (< 768px) vs desktop, with manual override from Navbar
+  const [language, setLanguage] = useState('en');
   const [viewMode, setViewMode] = useState(() =>
     typeof window !== 'undefined' && window.innerWidth < 768 ? 'mobile' : 'desktop'
   );
@@ -25,12 +25,10 @@ export default function App() {
   const [selectedPondId, setSelectedPondId] = useState(null);
   const [showScanModal, setShowScanModal] = useState(false);
 
-  // Fetch live Kalyani weather on load
   useEffect(() => {
     fetchKalyaniWeather().then(setWeather);
   }, []);
 
-  // Live DO recovery simulation whenever a pond's aerator pump is ON
   useEffect(() => {
     const timer = setInterval(() => {
       setPonds((prev) =>
@@ -116,6 +114,8 @@ export default function App() {
         <MobileAppView
           ponds={ponds}
           weather={weather}
+          language={language}
+          onChangeLanguage={setLanguage}
           onSelectPond={setSelectedPondId}
           onOpenScan={() => setShowScanModal(true)}
           onTogglePump={handleTogglePump}
@@ -137,6 +137,7 @@ export default function App() {
       {selectedPond && (
         <PondDetailModal
           pond={selectedPond}
+          language={language}
           onClose={() => setSelectedPondId(null)}
           onTogglePump={handleTogglePump}
           onToggleAuto={handleToggleAuto}
@@ -147,6 +148,7 @@ export default function App() {
         <ScanAndSimModal
           ponds={ponds}
           weather={weather}
+          language={language}
           onClose={() => setShowScanModal(false)}
           onSimulateCrash={handleSimulateCrash}
         />
