@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Lock, Mail, ArrowRight, ShieldCheck, Waves } from 'lucide-react';
+import { Lock, Mail, ArrowRight, ChevronRight, ArrowLeft } from 'lucide-react';
 
 export default function LoginView({ onLogin }) {
   const [showForm, setShowForm] = useState(false);
   const [email, setEmail] = useState('abcd@aeriv.com');
   const [password, setPassword] = useState('1234');
   const [error, setError] = useState('');
+  const [logoError, setLogoError] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -18,111 +19,143 @@ export default function LoginView({ onLogin }) {
   };
 
   return (
-    <div className="min-h-screen w-full flex justify-center bg-[#06140E]">
-      <div className="w-full max-w-[430px] min-h-screen relative flex items-center justify-center bg-[#06140E] overflow-hidden p-4">
-        {/* Real Pond Background Image */}
+    <div className="min-h-screen w-full bg-[#06140E] flex items-center justify-center">
+      {/* Portrait Mobile Shell */}
+      <div className="w-full max-w-[430px] min-h-screen bg-white relative overflow-hidden flex flex-col justify-between shadow-2xl">
+        {/* Full-bleed Fish Pond Background Image */}
         <img
-          src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1400&q=80"
-          alt="Aquaculture Pond"
-          className="absolute inset-0 w-full h-full object-cover opacity-35 scale-105"
+          src="/loginbg.jpeg"
+          alt="Underwater Fish Pond"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#06140E] via-[#081812]/80 to-[#06140E]/50" />
 
-        <div className="relative z-10 w-full max-w-md rounded-[32px] glass-card p-7 shadow-2xl border border-[#7ED321]/20">
-          {/* Top Circular Logo */}
-          <div className="flex items-center justify-between mb-8">
-            <div className="flex items-center gap-3">
+        {/* Smooth Top White Fade matching reference */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 24%, rgba(255,255,255,0.88) 34%, rgba(255,255,255,0.0) 54%, rgba(6,20,14,0.35) 100%)',
+          }}
+        />
+
+        {/* Top Editorial Header */}
+        <div className="relative z-10 px-6 pt-10 space-y-4">
+          {/* Circular Aeriv Logo */}
+          <div className="flex items-center justify-between">
+            {!logoError ? (
               <img
                 src="/logo.png"
                 alt="Aeriv Logo"
-                className="w-12 h-12 rounded-full object-cover bg-white p-0.5 ring-2 ring-[#7ED321]"
+                onError={() => setLogoError(true)}
+                className="w-12 h-12 rounded-full object-cover bg-white p-0.5 border border-[#15803D]/30 shadow-sm"
               />
-              <div>
-                <h1 className="text-xl font-extrabold tracking-tight text-white">AERIV</h1>
-                <p className="text-[11px] text-[#7ED321] font-medium tracking-wide uppercase">
-                  Smart Pond Watchman
-                </p>
+            ) : (
+              <div className="w-12 h-12 rounded-full bg-[#15803D] text-white font-extrabold text-sm flex items-center justify-center">
+                AE
               </div>
-            </div>
-            <span className="text-[11px] px-2.5 py-1 rounded-full bg-[#7ED321]/15 text-[#7ED321] font-semibold">
-              Kalyani, WB
+            )}
+            <span className="text-xs font-semibold text-[#15803D] bg-[#15803D]/10 px-3 py-1 rounded-full">
+              Aeriv • Kalyani
             </span>
           </div>
 
-          {!showForm ? (
-            <div className="space-y-6 pt-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-xs text-emerald-200">
-                <Waves className="w-3.5 h-3.5 text-[#7ED321]" />
-                Zero Underwater Probes • 24/7 AI Protection
-              </div>
+          {/* Two-Line Headline with Inline Pill Image */}
+          <div className="space-y-1.5 pt-1">
+            <h1 className="text-[32px] leading-[1.15] tracking-tight text-[#111D18]">
+              <span className="font-extrabold text-[#15803D]">Smart</span>{' '}
+              <span className="font-normal text-[#1F2937]">Solutions</span>
+            </h1>
 
-              <h2 className="text-4xl font-extrabold leading-[1.12] text-white">
-                Your pond <span className="text-[#7ED321]">protected</span> every single night.
-              </h2>
-
-              <p className="text-sm text-emerald-100/75 leading-relaxed">
-                Predict 3 AM Dissolved Oxygen crashes before you sleep, monitor full water health, and
-                auto-start your existing pond aerator with one smart switch.
-              </p>
-
-              <button
-                onClick={() => setShowForm(true)}
-                className="w-full py-4 px-6 rounded-full bg-[#7ED321] hover:bg-[#8be02c] text-[#071810] font-bold text-base flex items-center justify-center gap-3 shadow-lg shadow-[#7ED321]/25 transition-all active:scale-[0.98]"
-              >
-                Get Started <ArrowRight className="w-5 h-5" />
-              </button>
+            <div className="flex items-center gap-2.5 text-[30px] leading-[1.15] tracking-tight">
+              <img
+                src="/loginbg.jpeg"
+                alt="Pond Preview"
+                className="w-14 h-8 rounded-full object-cover border border-[#15803D]/25 shrink-0"
+              />
+              <span className="font-normal text-[#1F2937]">Modern</span>
+              <span className="font-extrabold text-[#15803D]">Farmers</span>
             </div>
+          </div>
+
+          <p className="text-[13px] text-[#4B5563] leading-relaxed max-w-[300px]">
+            Predict 3 AM dissolved oxygen crashes from a pond photo and auto-start your aerator
+            before fish suffocate.
+          </p>
+        </div>
+
+        {/* Bottom Action Bar / Admin Sign-In Form */}
+        <div className="relative z-10 px-5 pb-8">
+          {!showForm ? (
+            <button
+              onClick={() => setShowForm(true)}
+              className="w-full p-2 pr-5 rounded-full bg-[#111D18]/45 backdrop-blur-md border border-white/25 text-white flex items-center justify-between transition-transform duration-200 active:scale-[0.98]"
+            >
+              <span className="w-12 h-12 rounded-full bg-white text-[#15803D] flex items-center justify-center shadow-sm">
+                <ArrowRight className="w-5 h-5" />
+              </span>
+              <span className="text-sm font-semibold tracking-wide text-white">Get Started</span>
+              <span className="flex items-center text-white/75">
+                <ChevronRight className="w-4 h-4 -mr-2" />
+                <ChevronRight className="w-4 h-4 -mr-2" />
+                <ChevronRight className="w-4 h-4" />
+              </span>
+            </button>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <h2 className="text-2xl font-bold text-white">Admin Sign In</h2>
-                <p className="text-xs text-emerald-200/70 mt-1">
-                  Access live pond telemetry, alerts & ESP32 pump controls
-                </p>
+            <form
+              onSubmit={handleSubmit}
+              className="rounded-[28px] bg-white/95 backdrop-blur-md p-5 border border-white/60 shadow-2xl space-y-4"
+            >
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-lg font-extrabold text-[#111D18]">Admin Sign In</h2>
+                  <p className="text-[11px] text-[#4B5563]">
+                    Demo: abcd@aeriv.com / 1234
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowForm(false)}
+                  className="w-8 h-8 rounded-full bg-[#F3F4F6] text-[#111D18] flex items-center justify-center"
+                  title="Back"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                </button>
               </div>
 
               {error && (
-                <div className="p-3 rounded-xl bg-red-500/15 border border-red-500/30 text-xs text-red-200">
+                <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
                   {error}
                 </div>
               )}
 
-              <div className="space-y-1.5">
-                <label className="text-xs font-medium text-emerald-100/80">Email Address</label>
+              <div className="space-y-2.5">
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-emerald-300/60 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-[#6B7280] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 rounded-2xl bg-[#091C14] border border-emerald-500/25 text-sm text-white focus:outline-none focus:border-[#7ED321]"
+                    placeholder="Email address"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#F4F6F5] border border-[#D1D5DB] text-sm text-[#111D18] focus:outline-none focus:border-[#15803D]"
                     required
                   />
                 </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-medium text-emerald-100/80">Password</label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-emerald-300/60 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-[#6B7280] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 rounded-2xl bg-[#091C14] border border-emerald-500/25 text-sm text-white focus:outline-none focus:border-[#7ED321]"
+                    placeholder="Password"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#F4F6F5] border border-[#D1D5DB] text-sm text-[#111D18] focus:outline-none focus:border-[#15803D]"
                     required
                   />
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 text-[11px] text-emerald-300/70 pt-1">
-                <ShieldCheck className="w-4 h-4 text-[#7ED321]" />
-                Demo Access: <code className="text-white">abcd@aeriv.com</code> / <code className="text-white">1234</code>
-              </div>
-
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-full bg-[#7ED321] hover:bg-[#8be02c] text-[#071810] font-bold text-sm shadow-lg shadow-[#7ED321]/25 transition-all"
+                className="w-full py-3.5 rounded-full bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm transition-transform duration-200 active:scale-[0.98]"
               >
                 Sign In as Admin
               </button>
